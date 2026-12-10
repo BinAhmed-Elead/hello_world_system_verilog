@@ -21,23 +21,23 @@
 
 
 module clock_div #(
-    parameter DivBy=2
+    parameter integer DivBy=2
 ) (
     input logic clk,
     input logic nrst,
     output logic div_clk
     );
-    logic [$clog2(DivBy)-1:0]count;
+    
+    logic [$clog2(DivBy - 1):0] count;
     
     always_ff@(posedge clk or negedge nrst) begin
         if(!nrst) begin
             count <= 0;
             div_clk <= 0;
-        end else if(count == DivBy) begin
+        end else if(count == (DivBy/2) - 1) begin
             div_clk <= ~div_clk;
             count <= 0;
-        end
-        else begin
+        end else begin
             count <= count+ 1'b1;
         end
     end

@@ -31,9 +31,9 @@ module nBitcounter #(
     always_ff@(posedge clk or negedge nrst) begin
     
         if(!nrst)
-            count <= 0;
+            count <= 1'b0;
         else
-            count <= count + 1;
+            count <= count + 1'b1;
         
     end
 endmodule

@@ -33,7 +33,7 @@ module top(
     assign nrst = CPU_RESETN;// for convenience
         
     clock_div #(
-    .DivBy(100000000))(
+    .DivBy(50000000))(
         .clk(CLK100MHZ),
         .nrst(nrst),
         .div_clk(clk)

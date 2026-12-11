@@ -3,9 +3,9 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 12/10/2026 03:26:43 PM
+// Create Date: 12/11/2026 03:25:55 PM
 // Design Name: 
-// Module Name: counter_8bit
+// Module Name: decoder
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
@@ -20,20 +20,13 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module nBitcounter #(
-    parameter WIDTH = 16
-    )(
-    input logic clk,
-    input logic nrst,
-    output logic [WIDTH-1:0] count
-    );
-    
-    always_ff@(posedge clk or negedge nrst) begin
-    
-        if(!nrst)
-            count <= 1'b0;
-        else
-            count <= count + 1'b1;
-        
-    end
-endmodule
+module decoder#(
+    parameter n = 2
+)(
+    input logic [n-1:0]in,
+    output logic [(1 << n) - 1: 0]out
+);
+
+    assign out = (1 << in);
+
+endmodule : decoder
